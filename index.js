@@ -44,6 +44,13 @@ async function run() {
       res.send(result);
     });
 
+    // inserting one data from client side
+    app.post("/items", async (req, res) => {
+      const newItem = req.body;
+      const result = await itemsCollection.insertOne(newItem);
+      res.send(result);
+    });
+
     // Send a ping to confirm a successful connection
     await client.db("admin").command({ ping: 1 });
     console.log(
