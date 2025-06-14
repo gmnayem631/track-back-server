@@ -73,6 +73,18 @@ async function run() {
       }
     });
 
+    // deleting one item
+    app.delete("/items/:id", async (req, res) => {
+      const id = req.params.id;
+      const filter = { _id: new ObjectId(id) };
+      const result = await itemsCollection.deleteOne(filter);
+      if (result.deletedCount > 0) {
+        res.send({ success: true });
+      } else {
+        res.status(404).send({ success: false, message: "Item not found" });
+      }
+    });
+
     // Send a ping to confirm a successful connection
     await client.db("admin").command({ ping: 1 });
     console.log(
