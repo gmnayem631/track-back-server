@@ -51,6 +51,28 @@ async function run() {
       res.send(result);
     });
 
+    // update one item
+    app.put("/items/:id", async (req, res) => {
+      try {
+        const id = req.params.id;
+        if (!ObjectId.isValid(id)) {
+          return res.status(400).send({ error: "Invalid ID format" });
+        }
+
+        const updatedItem = req.body;
+        delete updatedItem._id; // remove _id if present
+
+        const filter = { _id: new ObjectId(id) };
+        const updateDoc = { $set: updatedItem };
+
+        const result = await itemsCollection.updateOne(filter, updateDoc);
+        res.send(result);
+      } catch (error) {
+        console.error("Error in PUT /items/:id:", error);
+        res.status(500).send({ error: error.message, stack: error.stack });
+      }
+    });
+
     // Send a ping to confirm a successful connection
     await client.db("admin").command({ ping: 1 });
     console.log(
