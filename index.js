@@ -31,9 +31,20 @@ async function run() {
 
     // lost and found items api
     app.get("/items", async (req, res) => {
-      const cursor = itemsCollection.find();
-      const result = await cursor.toArray();
-      res.send(result);
+      const { email } = req.query;
+
+      let query = {};
+      if (email) {
+        query.contact = email;
+      }
+
+      try {
+        const result = await itemsCollection.find(query).toArray();
+        res.send(result);
+      } catch (error) {
+        console.error("Failed to fetch items:", error);
+        res.status(500).send({ error: "Failed to fetch items" });
+      }
     });
 
     // accessing specific item api
