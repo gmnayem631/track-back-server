@@ -31,11 +31,14 @@ async function run() {
 
     // lost and found items api
     app.get("/items", async (req, res) => {
-      const { email } = req.query;
+      const { email, status } = req.query;
 
-      let query = {};
+      const query = {};
       if (email) {
         query.contact = email;
+      }
+      if (status) {
+        query.status = status;
       }
 
       try {
